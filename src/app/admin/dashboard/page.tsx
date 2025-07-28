@@ -1,6 +1,9 @@
 'use client';
 import { orderService } from '@/service/order.service';
+import { data } from 'autoprefixer';
+import { send } from 'process';
 import { useEffect, useState } from 'react';
+import { BsMenuButtonWide } from 'react-icons/bs';
 
 interface Order {
   id: number;
@@ -48,7 +51,8 @@ export default function Dashboard() {
   const [modalOpen, setModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [showDetails, setShowDetails] = useState(false);
-
+  const [showTrackingLink, setShowTrackingLink] = useState(true);
+  const [trackingLink, setTrackingLink] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<string>('');
   const [paymentStatusFilter, setPaymentStatusFilter] = useState<string>('');
   const [customerFilterByName, setCustomerFilterByName] = useState<string>('');
@@ -97,6 +101,13 @@ export default function Dashboard() {
     setSelectedOrder(null);
     setShowDetails(false);
   };
+
+  async function sendTrackingLink() {
+    const data = {
+      trackingLink: trackingLink,
+    };
+    await orderService.atualizarPedido(selectedOrder!.id, data);
+  }
 
   if (isLoading) {
     return <div>Carregando...</div>;
@@ -254,28 +265,51 @@ export default function Dashboard() {
                 </div>
               )}
             </div>
-            <div className="flex justify-between gap-4 mt-6">
+            {showTrackingLink && (
+              <div className="flex items-center justify-between gap-4 mt-6">
+                <div className="flex flex-col items-center w-full">
+                  <label className="block text-sm font-medium text-gray-700">Link de Rastreamento</label>
+                  <input
+                    type="text"
+                    value={trackingLink}
+                    onChange={e => setTrackingLink(e.target.value)}
+                    className="border border-gray-300 px-2 py-1 rounded-xl w-full"
+                    placeholder="link de rastreamento"
+                    required
+                  />
+                </div>
+                <button
+                  onClick={sendTrackingLink}
+                  className=" bg-green-500 text-white p-2 rounded-xl hover:bg-yellow-600 transition-colors"
+                >
+                  OK
+                </button>
+              </div>
+            )}
+            <div className="flex justify-between gap-4 mt-6 ">
               <button
                 onClick={closeModal}
-                className="mt-4 bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600 transition-colors"
+                className=" bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600 transition-colors"
               >
                 Fechar
               </button>
               <button
                 onClick={() => {}}
-                className="mt-4 bg-green-500 text-white px-4 py-2 rounded-xl hover:bg-green-600 transition-colors"
+                className="bg-green-500 text-white px-4 py-2 rounded-xl hover:bg-green-600 transition-colors"
               >
                 concluir pedido
               </button>
               <button
-                onClick={() => {}}
-                className="mt-4 bg-yellow-500 text-white px-4 py-2 rounded-xl hover:bg-yellow-600 transition-colors"
+                onClick={() => setShowTrackingLink(!showTrackingLink)}
+                className={`${
+                  showTrackingLink ? 'bg-yellow-700' : 'bg-yellow-500'
+                } text-white px-4 py-2 rounded-xl hover:bg-yellow-700 transition-colors`}
               >
                 informar envio
               </button>
               <button
                 onClick={() => setShowDetails(!showDetails)}
-                className="mt-4 bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600 transition-colors"
+                className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600 transition-colors"
               >
                 {showDetails ? 'Ocultar Detalhes' : 'Mostrar Detalhes'}
               </button>

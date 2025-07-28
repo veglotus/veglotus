@@ -198,7 +198,7 @@ export default function Dashboard() {
     if (addresses.length === 1) {
       setPrincipalAddressId(newAddress.id);
     }
-    window.location.href = '/user/dashboard';
+    window.location.href = '/user';
   };
 
   const handleSave = async () => {
@@ -349,7 +349,7 @@ export default function Dashboard() {
           </div>
           {/* Telefone */}
           <div className="flex flex-row items-center justify-between gap-2 sm:gap-4">
-            <div className="w-full">
+            <div className="w-full" >
               <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
                 Telefone:
               </label>

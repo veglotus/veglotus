@@ -7,6 +7,19 @@ interface newOrder {
   cart: CartItem[];
 }
 
+interface Order {
+  id?: number;
+  deliveryFee?: number;
+  total?: number;
+  status?: string;
+  address?: string;
+  trackingLink?: string;
+  paymentStatus?: string;
+  MLpaymentId?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 interface CartItem {
   id: string;
   name: string;
@@ -121,6 +134,20 @@ class OrderService {
     response.addressId = JSON.parse(address).id;
     response.createdAt = new Date().toISOString();
     localStorage.setItem('quotation', JSON.stringify(response));
+
+    return response;
+  }
+
+  async atualizarPedido(id: number, data: Order) {
+    const response = await fetch(API_URL + 'pedidos/atualizar/' + id, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'ngrok-skip-browser-warning': 'true',
+        authorization: 'Bearer ' + localStorage.getItem('token'),
+      },
+      body: JSON.stringify(data),
+    });
 
     return response;
   }
