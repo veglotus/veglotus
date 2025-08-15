@@ -73,7 +73,7 @@ export default function AuthPage() {
       if (response.status) {
         alert('Usuário cadastrado com sucesso!');
         await userService.login(email, password);
-        window.location.href = '/user';
+        window.location.href = '/produtos';
       } else {
         setErrorMessage(response.message);
       }
